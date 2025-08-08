@@ -4,7 +4,7 @@ A Spring Boot web application compiled to a native executable using GraalVM, con
 
 ## Quick Start
 
-1. **Build the application:**
+1. **Build the application (regular JVM version):**
    ```bash
    ./build.sh
    ```
@@ -13,11 +13,26 @@ A Spring Boot web application compiled to a native executable using GraalVM, con
    ```bash
    ./run.sh
    ```
+   
+   If port 8080 is busy, run manually: `docker run --rm -p 8081:8080 sb-native:latest`
 
 3. **Test the endpoints:**
    ```bash
-   ./test-endpoints.sh
+   # Modify test-endpoints.sh to use port 8081 if needed
+   curl http://localhost:8080/
+   curl http://localhost:8080/hello/World
+   curl http://localhost:8080/health
    ```
+
+## Native Build (Optional)
+
+For a native executable with faster startup and lower memory usage:
+
+```bash
+./build-native.sh
+```
+
+**Note:** Native build takes 5-15 minutes but produces a much faster application.
 
 ## Alternative: Docker Compose
 
