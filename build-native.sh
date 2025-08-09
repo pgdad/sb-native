@@ -9,7 +9,7 @@ echo "⚠️  Note: This may take 5-15 minutes depending on your system"
 
 # Create Dockerfile.native for native build
 cat > Dockerfile.native << 'EOF'
-FROM ghcr.io/graalvm/jdk-community:21-ol9 AS build
+FROM ghcr.io/graalvm/native-image-community:21-ol9 AS build
 
 # Install Maven
 RUN microdnf install -y maven
@@ -21,9 +21,17 @@ COPY src ./src
 # Build native executable
 RUN mvn clean package -Pnative -DskipTests
 
-# Runtime image
-FROM gcr.io/distroless/base-debian12:latest
+# Runtime image - Ubuntu minimal with required libs  
+FROM ubuntu:24.04
 
+# Install minimal runtime dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    libc6 \
+    libz1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy the native executable 
 WORKDIR /app
 COPY --from=build /app/target/sb-native ./sb-native
 
