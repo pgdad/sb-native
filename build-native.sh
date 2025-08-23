@@ -43,7 +43,7 @@ EOF
 docker build -f Dockerfile.native -t sb-native-native:latest .
 
 # Clean up
-rm -f Dockerfile.native
+#rm -f Dockerfile.native
 
 echo "✅ Native build completed successfully!"
 echo ""

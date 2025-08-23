@@ -1,0 +1,30 @@
+FROM ghcr.io/graalvm/native-image-community:21-ol9 AS build
+
+# Install Maven
+RUN microdnf install -y maven
+
+WORKDIR /app
+#COPY pom.xml .
+#COPY src ./src
+
+# Build native executable
+RUN alternatives --set java /usr/lib64/graalvm/graalvm-community-java21/bin/java
+#RUN mvn clean package -Pnative -DskipTests
+
+# Runtime image - Ubuntu minimal with required libs  
+#FROM ubuntu:24.04
+
+# Install minimal runtime dependencies
+#RUN apt-get update && apt-get install -y --no-install-recommends \
+#    ca-certificates \
+#    libc6 \
+#    libz1 \
+#    && rm -rf /var/lib/apt/lists/*
+
+# Copy the native executable 
+#WORKDIR /app
+#COPY --from=build /app/target/sb-native ./sb-native
+
+EXPOSE 8080
+ENTRYPOINT ["/bin/bash"]
+#CMD ["./sb-native"]
